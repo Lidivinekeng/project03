@@ -2,10 +2,10 @@
 %  IE 5311-001 (D01) - Aide-memoire, deuxieme examen
 %  Noir uniquement, sans couleur ni icone.
 %=======================================================================
-\documentclass[9pt,a4paper]{extarticle}
+\documentclass[8pt,a4paper]{extarticle}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=0.6in]{geometry}
+\usepackage[top=0.35in,bottom=0.3in,left=0.35in,right=0.35in]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{multicol}
@@ -23,14 +23,18 @@
 \let\@listi\@listI
 \makeatother
 
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.25em}
-\setlength{\columnsep}{18pt}
+\setlength{\parskip}{0.12em}
+\setlength{\columnsep}{12pt}
 \pagestyle{empty}
 
 \newcommand{\topic}[1]{%
-  \vspace{0.4em}\hrule\vspace{0.3em}%
-  {\large\bfseries #1}\vspace{0.3em}\hrule\vspace{0.4em}}
+  \vspace{0.25em}\hrule\vspace{0.12em}%
+  {\normalsize\bfseries #1}\vspace{0.12em}\hrule\vspace{0.2em}}
 \newcommand{\faire}{\textbf{Comment faire.}\ }
 \newcommand{\reperer}{\textbf{À repérer.}\ }
 \newcommand{\piege}{\textbf{Piège.}\ }
@@ -58,13 +62,8 @@ $\mathcal{Q} = \{(x,t) : \|x\|_2 \le t\}$ ; $\mathbb{S}^n_+$.
 = -K^*$.
 
 \textbf{Règles.}
-\begin{itemize}
-  \item $K^*$ est toujours convexe fermé, même si $K$ ne l'est pas.
-  \item $K \subseteq L \Rightarrow L^* \subseteq K^*$ (inversion).
-  \item $K^{**} = K$ si $K$ convexe fermé.
-  \item Autoduaux : $\R^n_+$, $\mathcal{Q}$, $\mathbb{S}^n_+$.
-  \item $K$ propre $\iff$ $K^*$ propre.
-\end{itemize}
+$K^*$ est toujours convexe fermé, même si $K$ ne l'est pas $\bullet$ $K \subseteq L \Rightarrow L^* \subseteq K^*$ (inversion) $\bullet$ $K^{**} = K$ si $K$ convexe fermé $\bullet$ autoduaux : $\R^n_+$, $\mathcal{Q}$, $\mathbb{S}^n_+$ $\bullet$ $K$ propre $\iff K^*$ propre.
+
 
 \faire Prendre $x$ générique dans $K$, écrire $y\T x$, puis
 $\min_{x \in K} y\T x$. Si le min vaut $0$ alors $y \in K^*$ ; s'il
@@ -85,19 +84,7 @@ $\|x\|_\infty = \max_i |x_i|$.
 \textbf{Norme duale :}
 $\|y\|_* = \max\{\, y\T x : \|x\| \le 1 \,\}$.
 
-\textbf{Paires.} $\tfrac1p + \tfrac1q = 1$ :
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-norme & duale\\
-\midrule
-$\ell_1$ & $\ell_\infty$\\
-$\ell_\infty$ & $\ell_1$\\
-$\ell_2$ & $\ell_2$ (autoduale)\\
-$\ell_p$ & $\ell_q$\\
-\bottomrule
-\end{tabular}
-\end{center}
+\textbf{Paires} ($\tfrac1p + \tfrac1q = 1$) : $\ell_1 \leftrightarrow \ell_\infty$, $\ell_2 \leftrightarrow \ell_2$ (autoduale), $\ell_p \leftrightarrow \ell_q$.
 
 Hölder : $|y\T x| \le \|x\|_p \|y\|_q$. Et $\|\cdot\|_{**} =
 \|\cdot\|$.
@@ -124,16 +111,8 @@ $$y \in \arg\min_{y'}\{ f(x,y') : g(x,y') \le 0 \}.$$
 Meneur = niveau haut ; suiveur = niveau bas.
 
 \faire
-\begin{enumerate}
-  \item Lagrangien du \emph{suiveur} seulement :
-        $L = f + \lambda\T g$ ($x$ est une constante ici).
-  \item Écrire ses KKT :\\
-        stationnarité $\nabla_y f + \sum_i \lambda_i \nabla_y g_i = 0$ ;\\
-        primale $g \le 0$ ; duale $\lambda \ge 0$ ;\\
-        complémentarité $\lambda_i g_i = 0$.
-  \item Remplacer le $\arg\min$ par ces conditions. On obtient un seul
-        niveau (MPCC).
-\end{enumerate}
+(1) Lagrangien du \emph{suiveur} seulement, $L = f + \lambda\T g$ ($x$ est constant ici) $\bullet$ (2) ses KKT : stationnarité $\nabla_y f + \sum_i \lambda_i \nabla_y g_i = 0$, primale $g \le 0$, duale $\lambda \ge 0$, complémentarité $\lambda_i g_i = 0$ $\bullet$ (3) remplacer le $\arg\min$ par ces conditions : un seul niveau (MPCC).
+
 
 \textbf{Nécessaire et suffisant ?} Nécessaire : il faut une
 qualification de contrainte --- contraintes affines $\Rightarrow$
@@ -162,23 +141,16 @@ les multiplicateurs.
 \topic{4. Dualité conique, SDP, Schur}
 
 \textbf{Forme standard.}
-$$\min\ c\T x \ \text{ s.c. } Ax = b,\ x \in K$$
-$$\Longrightarrow\quad \max\ b\T y \ \text{ s.c. } c - A\T y \in K^*.$$
+$\min c\T x$ s.c. $Ax = b$, $x \in K$ $\Longrightarrow$
+$\max b\T y$ s.c. $c - A\T y \in K^*$.
 
 \textbf{Forme inégalité.}
-$$\min\ c\T x \ \text{ s.c. } b - Ax \in K$$
-$$\Longrightarrow\quad \max\ b\T y \ \text{ s.c. } A\T y = c,\ y \in K^*.$$
+$\min c\T x$ s.c. $b - Ax \in K$ $\Longrightarrow$
+$\max b\T y$ s.c. $A\T y = c$, $y \in K^*$.
 
 \faire (méthode du cours, toujours la même)
-\begin{enumerate}
-  \item Un multiplicateur par contrainte conique, pris dans $K^*$.
-  \item Écrire $L = $ objectif $-$ $\langle$ multiplicateur,
-        contrainte $\rangle$.
-  \item Regrouper les termes par variable primale.
-  \item $\inf$ fini $\Rightarrow$ le coefficient de chaque variable
-        libre doit être nul : ce sont les contraintes duales.
-  \item Ce qui reste (les constantes) $=$ objectif dual.
-\end{enumerate}
+(1) un multiplicateur par contrainte conique, pris dans $K^*$ $\bullet$ (2) $L = $ objectif $- \langle$ mult., contrainte $\rangle$ $\bullet$ (3) regrouper par variable primale $\bullet$ (4) $\inf$ fini $\Rightarrow$ coefficient de chaque variable libre nul : ce sont les contraintes duales $\bullet$ (5) ce qui reste $=$ objectif dual.
+
 
 \textbf{Slater.} Il existe un point \emph{strictement} intérieur aux
 cônes, les égalités affines étant seulement requises au sens de
@@ -189,11 +161,12 @@ $$\begin{bmatrix} C & B\T \\ B & A \end{bmatrix} \succeq 0
   \iff C - B\T A^{-1} B \succeq 0.$$
 
 Cas utiles ($A = I$) :
-$$t \ge \|x\|_2^2 \iff
-  \begin{bmatrix} t & x\T \\ x & I \end{bmatrix} \succeq 0,$$
-$$x\T \Sigma x \le 1 \iff
-  \begin{bmatrix} 1 & (\Sigma^{1/2}x)\T \\ \Sigma^{1/2}x & I
-  \end{bmatrix} \succeq 0 .$$
+$t \ge \|x\|_2^2 \iff
+ \bigl[\begin{smallmatrix} t & x\T \\ x & I\end{smallmatrix}\bigr]
+ \succeq 0$ ; \;
+$x\T \Sigma x \le 1 \iff
+ \bigl[\begin{smallmatrix} 1 & (\Sigma^{1/2}x)\T \\
+ \Sigma^{1/2}x & I\end{smallmatrix}\bigr] \succeq 0$.
 
 \textbf{Dualité SDP.}
 $$\min\ \langle C, X \rangle \ \text{ s.c. }
@@ -224,18 +197,7 @@ $\sigma_i(A) = \sqrt{\lambda_i(A\T A)} = \sqrt{\lambda_i(A A\T)}$.\\
 $A$ symétrique $\Rightarrow \sigma_i = |\lambda_i|$ ; si de plus
 $A \succeq 0$ alors $\sigma_i = \lambda_i$.
 
-\textbf{Normes matricielles.}
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-norme & valeur & duale\\
-\midrule
-spectrale $\|A\|_2$ & $\sigma_{\max}$ & nucléaire\\
-Frobenius $\|A\|_F$ & $\sqrt{\sum_i \sigma_i^2}$ & Frobenius\\
-nucléaire $\|A\|_*$ & $\sum_i \sigma_i$ & spectrale\\
-\bottomrule
-\end{tabular}
-\end{center}
+\textbf{Normes matricielles.} spectrale $\|A\|_2 = \sigma_{\max}$ (duale : nucléaire) ; Frobenius $\|A\|_F = \sqrt{\sum_i \sigma_i^2}$ (autoduale) ; nucléaire $\|A\|_* = \sum_i \sigma_i$ (duale : spectrale).
 $\|A\|_F^2 = \tr(A\T A)$ ; $\rang(A) = \#\{\sigma_i > 0\}$.
 
 \textbf{Tests $\succeq 0$.} $A$ symétrique :
@@ -257,7 +219,8 @@ caractéristique.
 \topic{Exemples éclair}
 
 \textbf{Cônes duaux à connaître.}
-\begin{center}
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}ll@{}}
 \toprule
 $K$ & $K^*$\\
@@ -303,39 +266,13 @@ valeur maximale donne le big-M.
 
 \topic{Pièges fréquents}
 
-\begin{itemize}
-  \item Dual $\ge 0$, polaire $\le 0$. Le polaire est $-K^*$.
-  \item $K^{**} = K$ \emph{seulement} si $K$ est convexe fermé.
-  \item L'inclusion s'inverse en passant au dual.
-  \item $1/p + 1/q = 1$ : le conjugué de $1$ est $\infty$, pas $0$.
-  \item KKT du suiveur uniquement, jamais du meneur.
-  \item Un big-M non justifié peut donner la bonne valeur sur
-        l'instance et décrire quand même un autre problème.
-  \item Slater demande l'intérieur \emph{du cône}, les égalités
-        affines seulement en intérieur relatif.
-  \item $\sigma_i = |\lambda_i|$ seulement si $A$ est symétrique.
-  \item Mineurs principaux \emph{tous} pour $\succeq 0$ ; seulement
-        les \emph{dominants} pour $\succ 0$.
-  \item SOCP écrit en SDP : correct mais beaucoup plus coûteux.
-\end{itemize}
+Dual $\ge 0$, polaire $\le 0$ : le polaire est $-K^*$ $\bullet$ $K^{**} = K$ \emph{seulement} si $K$ convexe fermé $\bullet$ l'inclusion s'inverse en passant au dual $\bullet$ $1/p + 1/q = 1$ : le conjugué de $1$ est $\infty$, pas $0$ $\bullet$ KKT du suiveur uniquement, jamais du meneur $\bullet$ un big-M non justifié peut donner la bonne valeur sur l'instance et décrire quand même un autre problème $\bullet$ Slater demande l'intérieur \emph{du cône}, les égalités affines seulement en intérieur relatif $\bullet$ $\sigma_i = |\lambda_i|$ seulement si $A$ symétrique $\bullet$ mineurs principaux \emph{tous} pour $\succeq 0$, seulement les \emph{dominants} pour $\succ 0$ $\bullet$ SOCP écrit en SDP : correct mais beaucoup plus coûteux.
+
 
 \topic{Réflexes de rédaction}
 
-\begin{itemize}
-  \item Un titre numéroté par sous-question, repris de l'énoncé.
-  \item La réponse finale dans un bloc $\min$ / s.c. aligné, avec les
-        quantificateurs $\forall i \in [m]$ à droite.
-  \item Après une formulation : une phrase courte par contrainte,
-        disant ce qu'elle impose.
-  \item Matrices écrites explicitement, pas décrites.
-  \item « si et seulement si » $\Rightarrow$ deux sens séparés
-        ($\Rightarrow$) et ($\Leftarrow$), puis conclusion.
-  \item Finir par la vérification quand elle existe (rang--nullité,
-        dimensions, signe).
-  \item Variables libres $\Rightarrow x = x^+ - x^-$, $x^\pm \ge 0$.
-  \item Égalité $\Rightarrow$ deux inégalités si la forme demandée
-        n'en veut qu'un sens.
-\end{itemize}
+un titre numéroté par sous-question, repris de l'énoncé $\bullet$ réponse finale dans un bloc $\min$ / s.c. aligné, quantificateurs $\forall i \in [m]$ à droite $\bullet$ après une formulation, une phrase courte par contrainte disant ce qu'elle impose $\bullet$ matrices écrites explicitement, pas décrites $\bullet$ « si et seulement si » $\Rightarrow$ deux sens séparés ($\Rightarrow$) et ($\Leftarrow$), puis conclusion $\bullet$ finir par la vérification quand elle existe (rang--nullité, dimensions, signe) $\bullet$ variables libres $\Rightarrow x = x^+ - x^-$, $x^\pm \ge 0$ $\bullet$ égalité $\Rightarrow$ deux inégalités si la forme demandée n'en veut qu'un sens.
+
 
 \end{multicols}
 \end{document}
