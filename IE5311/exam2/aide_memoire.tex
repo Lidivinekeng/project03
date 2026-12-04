@@ -1,0 +1,278 @@
+%=======================================================================
+%  IE 5311-001 (D01) - Aide-memoire, deuxieme examen
+%  Noir uniquement, sans couleur ni icone.
+%=======================================================================
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=0.35in,bottom=0.3in,left=0.35in,right=0.35in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{booktabs}
+
+\newcommand{\T}{^{\!\top}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\rang}{rang}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\intr}{int}
+
+\makeatletter
+\renewcommand{\@listI}{\leftmargin=1.3em \topsep=1pt
+  \parsep=0pt \itemsep=0pt \partopsep=0pt}
+\let\@listi\@listI
+\makeatother
+
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.12em}
+\setlength{\columnsep}{12pt}
+\pagestyle{empty}
+
+\newcommand{\topic}[1]{%
+  \vspace{0.25em}\hrule\vspace{0.12em}%
+  {\normalsize\bfseries #1}\vspace{0.12em}\hrule\vspace{0.2em}}
+\newcommand{\faire}{\textbf{Comment faire.}\ }
+\newcommand{\reperer}{\textbf{À repérer.}\ }
+\newcommand{\piege}{\textbf{Piège.}\ }
+
+\begin{document}
+\begin{multicols}{2}
+
+{\centering\large\bfseries Aide-mémoire --- Examen 2\\
+\normalsize IE 5311-001 (D01)\par}
+\vspace{0.5em}
+
+\topic{1. Cônes propres, duaux, polaires}
+
+\textbf{Cône :} $x \in K,\ \lambda \ge 0 \Rightarrow \lambda x \in K$.
+
+\textbf{Cône propre} = convexe + fermé + plein ($\intr K \neq \emptyset$)
++ saillant ($K \cap -K = \{0\}$). Il définit un ordre :
+$x \preceq_K y \iff y - x \in K$.
+
+Exemples propres : $\R^n_+$ ; Lorentz
+$\mathcal{Q} = \{(x,t) : \|x\|_2 \le t\}$ ; $\mathbb{S}^n_+$.
+
+\textbf{Dual :} $K^* = \{y : y\T x \ge 0\ \forall x \in K\}$.\\
+\textbf{Polaire :} $K^\circ = \{y : y\T x \le 0\ \forall x \in K\}
+= -K^*$.
+
+\textbf{Règles.}
+$K^*$ est toujours convexe fermé, même si $K$ ne l'est pas $\bullet$ $K \subseteq L \Rightarrow L^* \subseteq K^*$ (inversion) $\bullet$ $K^{**} = K$ si $K$ convexe fermé $\bullet$ autoduaux : $\R^n_+$, $\mathcal{Q}$, $\mathbb{S}^n_+$ $\bullet$ $K$ propre $\iff K^*$ propre.
+
+
+\faire Prendre $x$ générique dans $K$, écrire $y\T x$, puis
+$\min_{x \in K} y\T x$. Si le min vaut $0$ alors $y \in K^*$ ; s'il
+vaut $-\infty$ alors $y \notin K^*$. Le cône étant homogène, le min
+est toujours $0$ ou $-\infty$.
+
+\reperer « montrer que $K^* = \ldots$ » ; « cône polaire » (prendre
+$-K^*$) ; un cône décrit par des inégalités $\Rightarrow$ son dual est
+engendré par les lignes.
+
+\piege dual $\ge$, polaire $\le$ : ne pas confondre le sens.
+
+\topic{2. Normes, $p$-normes, normes duales}
+
+$\|x\|_p = \bigl(\sum_i |x_i|^p\bigr)^{1/p}$, $p \ge 1$ ;
+$\|x\|_\infty = \max_i |x_i|$.
+
+\textbf{Norme duale :}
+$\|y\|_* = \max\{\, y\T x : \|x\| \le 1 \,\}$.
+
+\textbf{Paires} ($\tfrac1p + \tfrac1q = 1$) : $\ell_1 \leftrightarrow \ell_\infty$, $\ell_2 \leftrightarrow \ell_2$ (autoduale), $\ell_p \leftrightarrow \ell_q$.
+
+Hölder : $|y\T x| \le \|x\|_p \|y\|_q$. Et $\|\cdot\|_{**} =
+\|\cdot\|$.
+
+\textbf{Cône de norme.} $K = \{(x,t) : \|x\| \le t\}$ a pour dual
+$K^* = \{(y,s) : \|y\|_* \le s\}$. Donc $\mathcal{Q}$ ($\ell_2$) est
+autodual.
+
+\faire Pour $\|y\|_*$, maximiser $y\T x$ sur la boule unité. Mettre
+toute la masse là où $|y_i|$ est grand :
+$\ell_1 \to$ un seul $x_i = \pm 1$ donne $\max_i|y_i| = \|y\|_\infty$.
+$\ell_\infty \to$ $x_i = \mathrm{signe}(y_i)$ donne $\sum_i |y_i| =
+\|y\|_1$.
+
+\reperer « norme duale » $\Rightarrow$ conjuguer l'exposant. « dual du
+cône de norme » $\Rightarrow$ remplacer la norme par sa duale, rien
+d'autre ne change.
+
+\topic{3. Bi-niveau et reformulation KKT}
+
+$$\min_{x,y}\ F(x,y)\quad \text{s.c.}\quad G(x,y) \le 0,$$
+$$y \in \arg\min_{y'}\{ f(x,y') : g(x,y') \le 0 \}.$$
+
+Meneur = niveau haut ; suiveur = niveau bas.
+
+\faire
+(1) Lagrangien du \emph{suiveur} seulement, $L = f + \lambda\T g$ ($x$ est constant ici) $\bullet$ (2) ses KKT : stationnarité $\nabla_y f + \sum_i \lambda_i \nabla_y g_i = 0$, primale $g \le 0$, duale $\lambda \ge 0$, complémentarité $\lambda_i g_i = 0$ $\bullet$ (3) remplacer le $\arg\min$ par ces conditions : un seul niveau (MPCC).
+
+
+\textbf{Nécessaire et suffisant ?} Nécessaire : il faut une
+qualification de contrainte --- contraintes affines $\Rightarrow$
+automatique, sinon Slater. Suffisant : il faut la convexité du
+suiveur ($f$ convexe en $y$, $g$ convexes). Si $f$ est
+\emph{strictement} convexe, la réponse du suiveur est unique, donc
+pas d'ambiguïté optimiste / pessimiste.
+
+\textbf{Linéarisation (programmation disjonctive).}
+$\lambda_i g_i = 0$ avec $\lambda_i \ge 0$, $-g_i \ge 0$ est la
+disjonction $(\lambda_i = 0) \vee (g_i = 0)$. Avec $z_i \in \{0,1\}$ :
+$$\lambda_i \le M^{\text{d}} z_i, \qquad
+  -g_i \le M^{\text{p}} (1 - z_i).$$
+
+\textbf{Big-M valide.} Il faut $M^{\text{d}} \ge \max \lambda_i$ et
+$M^{\text{p}} \ge \max(-g_i)$ sur tout le domaine. Trop petit
+$\Rightarrow$ on supprime des points KKT, le modèle devient faux en
+silence. Trop grand $\Rightarrow$ relaxation faible. Il faut
+\emph{démontrer} la borne, pas la choisir.
+
+\reperer un $\arg\min$ imbriqué $\Rightarrow$ bi-niveau. « un seul
+niveau » $\Rightarrow$ KKT du suiveur. « linéariser » $\Rightarrow$
+disjonction + binaire. « justifier les bornes » $\Rightarrow$ borner
+les multiplicateurs.
+
+\topic{4. Dualité conique, SDP, Schur}
+
+\textbf{Forme standard.}
+$\min c\T x$ s.c. $Ax = b$, $x \in K$ $\Longrightarrow$
+$\max b\T y$ s.c. $c - A\T y \in K^*$.
+
+\textbf{Forme inégalité.}
+$\min c\T x$ s.c. $b - Ax \in K$ $\Longrightarrow$
+$\max b\T y$ s.c. $A\T y = c$, $y \in K^*$.
+
+\faire (méthode du cours, toujours la même)
+(1) un multiplicateur par contrainte conique, pris dans $K^*$ $\bullet$ (2) $L = $ objectif $- \langle$ mult., contrainte $\rangle$ $\bullet$ (3) regrouper par variable primale $\bullet$ (4) $\inf$ fini $\Rightarrow$ coefficient de chaque variable libre nul : ce sont les contraintes duales $\bullet$ (5) ce qui reste $=$ objectif dual.
+
+
+\textbf{Slater.} Il existe un point \emph{strictement} intérieur aux
+cônes, les égalités affines étant seulement requises au sens de
+l'intérieur relatif $\Rightarrow$ dualité forte et dual atteint.
+
+\textbf{Complément de Schur.} Si $A \succ 0$ :
+$$\begin{bmatrix} C & B\T \\ B & A \end{bmatrix} \succeq 0
+  \iff C - B\T A^{-1} B \succeq 0.$$
+
+Cas utiles ($A = I$) :
+$t \ge \|x\|_2^2 \iff
+ \bigl[\begin{smallmatrix} t & x\T \\ x & I\end{smallmatrix}\bigr]
+ \succeq 0$ ; \;
+$x\T \Sigma x \le 1 \iff
+ \bigl[\begin{smallmatrix} 1 & (\Sigma^{1/2}x)\T \\
+ \Sigma^{1/2}x & I\end{smallmatrix}\bigr] \succeq 0$.
+
+\textbf{Dualité SDP.}
+$$\min\ \langle C, X \rangle \ \text{ s.c. }
+  \langle A_i, X \rangle = b_i,\ X \succeq 0$$
+$$\Longrightarrow\quad \max\ b\T y \ \text{ s.c. }
+  C - \sum_i y_i A_i \succeq 0 .$$
+($\mathbb{S}^n_+$ est autodual, d'où le même $\succeq 0$ des deux
+côtés.)
+
+\textbf{Hiérarchie.} LP $\subset$ SOCP $\subset$ SDP. Un SOCP se
+réécrit en SDP par Schur, mais le résoudre comme SDP coûte beaucoup
+plus cher : garder le plus petit cône qui représente la contrainte.
+
+\reperer objectif linéaire $+$ $\|\cdot\|_2 \le t$ (un scalaire) $\Rightarrow$
+SOCP. Contrainte quadratique à transformer $\Rightarrow$ Schur.
+$\succeq 0$ sur une matrice $\Rightarrow$ SDP. « vérifier Slater »
+$\Rightarrow$ exhiber un point strictement faisable, avec les nombres.
+
+\topic{5. Valeurs propres et singulières}
+
+\textbf{Propres :} $Av = \lambda v$, $A$ carrée,
+$\det(A - \lambda I) = 0$.\\
+\textbf{Singulières :} $A = U \Sigma V\T$ (SVD), $\sigma_i \ge 0$,
+$A$ quelconque ($m \times n$).
+
+\textbf{Liens.}
+$\sigma_i(A) = \sqrt{\lambda_i(A\T A)} = \sqrt{\lambda_i(A A\T)}$.\\
+$A$ symétrique $\Rightarrow \sigma_i = |\lambda_i|$ ; si de plus
+$A \succeq 0$ alors $\sigma_i = \lambda_i$.
+
+\textbf{Normes matricielles.} spectrale $\|A\|_2 = \sigma_{\max}$ (duale : nucléaire) ; Frobenius $\|A\|_F = \sqrt{\sum_i \sigma_i^2}$ (autoduale) ; nucléaire $\|A\|_* = \sum_i \sigma_i$ (duale : spectrale).
+$\|A\|_F^2 = \tr(A\T A)$ ; $\rang(A) = \#\{\sigma_i > 0\}$.
+
+\textbf{Tests $\succeq 0$.} $A$ symétrique :
+$A \succeq 0 \iff$ toutes $\lambda_i \ge 0$ $\iff$ tous les mineurs
+principaux $\ge 0$ $\iff$ $A = B\T B$.\\
+$A \succ 0 \iff$ toutes $\lambda_i > 0$ $\iff$ mineurs principaux
+dominants $> 0$.\\
+$\tr(A) = \sum_i \lambda_i$, $\det(A) = \prod_i \lambda_i$.
+
+\faire Pour $\sigma_i$ : former $A\T A$, calculer ses valeurs propres,
+prendre les racines. Pour tester $\succeq 0$ sur une petite matrice :
+mineurs principaux, c'est plus rapide que le polynôme
+caractéristique.
+
+\reperer « $A\T A$ » ou « SVD » $\Rightarrow$ singulières. « symétrique
+» $\Rightarrow$ $\lambda$ réelles, vecteurs propres orthogonaux.
+« $\succeq 0$ » $\Rightarrow$ tester les $\lambda$ ou les mineurs.
+
+\topic{Exemples éclair}
+
+\textbf{Cônes duaux à connaître.}
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$K$ & $K^*$\\
+\midrule
+$\R^n_+$ & $\R^n_+$\\
+$\{0\}$ & $\R^n$\\
+$\R^n$ & $\{0\}$\\
+$\mathcal{Q} = \{(x,t):\|x\|_2 \le t\}$ & $\mathcal{Q}$\\
+$\{(x,t):\|x\|_1 \le t\}$ & $\{(y,s):\|y\|_\infty \le s\}$\\
+$\{(x,t):\|x\|_\infty \le t\}$ & $\{(y,s):\|y\|_1 \le s\}$\\
+$\mathbb{S}^n_+$ & $\mathbb{S}^n_+$\\
+$\{x : Ax \ge 0\}$ & $\{A\T u : u \ge 0\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Calcul type.} $K = \R^2_+$. Soit $y$ tel que
+$y\T x \ge 0$ pour tout $x \ge 0$. Prendre $x = e_1$ donne
+$y_1 \ge 0$ ; $x = e_2$ donne $y_2 \ge 0$. Réciproquement $y \ge 0$
+convient. Donc $K^* = \R^2_+$.
+
+\textbf{Norme duale type.} $\|y\|_*$ pour $\|\cdot\|_1$ :
+$\max\{y\T x : \sum_i |x_i| \le 1\}$. Tout mettre sur la plus grande
+coordonnée, $x = \mathrm{signe}(y_k)e_k$ avec $k = \arg\max |y_i|$,
+d'où $\|y\|_\infty$.
+
+\textbf{Schur type.} Minimiser $\|x - a\|_2^2$ sous $x\T\Sigma x\le1$
+devient
+$$\min\ t \ \text{ s.c. }
+  \begin{bmatrix} t & (x-a)\T\\ x-a & I\end{bmatrix} \succeq 0,\
+  \begin{bmatrix} 1 & (\Sigma^{1/2}x)\T\\ \Sigma^{1/2}x & I
+  \end{bmatrix} \succeq 0 .$$
+Attention : ici $t$ est le carré de la norme. En SOCP, $t$ serait la
+norme elle-même, donc $t_{\text{SDP}} = t_{\text{SOCP}}^2$.
+
+\textbf{Bi-niveau type.} Suiveur
+$\min_y \tfrac12 y_1^2 + y_2^2$ s.c. $y_1 + y_2 = d$,
+$y_1 \le x$, $y \ge 0$. Substituer $y_2 = d - y_1$ donne
+$\tfrac32 y_1^2 - 2dy_1 + d^2$, minimisé en $y_1 = 2d/3$, donc
+$y_1 = \min\{x, 2d/3\}$. Le multiplicateur de $y_1 \le x$ vaut
+$\mu = 2y_2 - y_1$ quand la contrainte est active, et $0$ sinon : sa
+valeur maximale donne le big-M.
+
+\topic{Pièges fréquents}
+
+Dual $\ge 0$, polaire $\le 0$ : le polaire est $-K^*$ $\bullet$ $K^{**} = K$ \emph{seulement} si $K$ convexe fermé $\bullet$ l'inclusion s'inverse en passant au dual $\bullet$ $1/p + 1/q = 1$ : le conjugué de $1$ est $\infty$, pas $0$ $\bullet$ KKT du suiveur uniquement, jamais du meneur $\bullet$ un big-M non justifié peut donner la bonne valeur sur l'instance et décrire quand même un autre problème $\bullet$ Slater demande l'intérieur \emph{du cône}, les égalités affines seulement en intérieur relatif $\bullet$ $\sigma_i = |\lambda_i|$ seulement si $A$ symétrique $\bullet$ mineurs principaux \emph{tous} pour $\succeq 0$, seulement les \emph{dominants} pour $\succ 0$ $\bullet$ SOCP écrit en SDP : correct mais beaucoup plus coûteux.
+
+
+\topic{Réflexes de rédaction}
+
+un titre numéroté par sous-question, repris de l'énoncé $\bullet$ réponse finale dans un bloc $\min$ / s.c. aligné, quantificateurs $\forall i \in [m]$ à droite $\bullet$ après une formulation, une phrase courte par contrainte disant ce qu'elle impose $\bullet$ matrices écrites explicitement, pas décrites $\bullet$ « si et seulement si » $\Rightarrow$ deux sens séparés ($\Rightarrow$) et ($\Leftarrow$), puis conclusion $\bullet$ finir par la vérification quand elle existe (rang--nullité, dimensions, signe) $\bullet$ variables libres $\Rightarrow x = x^+ - x^-$, $x^\pm \ge 0$ $\bullet$ égalité $\Rightarrow$ deux inégalités si la forme demandée n'en veut qu'un sens.
+
+
+\end{multicols}
+\end{document}
